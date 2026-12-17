@@ -64,7 +64,7 @@ public class CurationGenes extends CurationObject {
         }
         Map symbolDTO = new HashMap<>();
         symbolDTO.put("display_text", g.getSymbol());
-        symbolDTO.put("format_text", g.getSymbol());
+        symbolDTO.put("format_text", getHumanFriendlyName(g.getSymbol(), g.getRgdId())); // no html tags in format_text
         symbolDTO.put("internal", false);
         symbolDTO.put("name_type_name", "nomenclature_symbol");
         m.gene_symbol_dto = symbolDTO;
@@ -72,7 +72,7 @@ public class CurationGenes extends CurationObject {
         if( !Utils.isStringEmpty( g.getName()) ) {
             Map nameDTO = new HashMap<>();
             nameDTO.put("display_text", g.getName());
-            nameDTO.put("format_text", g.getName());
+            nameDTO.put("format_text", getHumanFriendlyName(g.getName(), g.getRgdId()));
             nameDTO.put("internal", false);
             nameDTO.put("name_type_name", "full_name");
             m.gene_full_name_dto = nameDTO;
